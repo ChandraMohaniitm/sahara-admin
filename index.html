@@ -1,13 +1,99 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <link rel="icon" href="/logo.png" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>SAHARA · Admin Portal</title>
+    <link rel="icon" href="public/logo.png" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src.jsx"></script>
+    <header>
+      <div class="wrap bar">
+        <div class="identity">
+          <img width="54" src="public/logo.png" alt="" />
+          <div class="brand">
+            SAHARA<small
+              >Social Welfare Society<br />IIT Madras BS Degree</small
+            >
+          </div>
+        </div>
+        <nav aria-label="Management">
+          <button>Events</button><button>Collaborations</button
+          ><button>Team</button>
+        </nav>
+        <div class="links">
+          <a href="https://sahara.iitmbs.org/" target="_blank" rel="noreferrer"
+            >View website
+            <img src="icons/ArrowUpRight.svg" width="17" alt="" /></a
+          ><b class="avatar" title="Admin">A</b>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="banner">
+        <div class="art"></div>
+        <div class="copy">
+          <div class="hand">Admin Portal</div>
+          <h1>Manage <em></em></h1>
+          <button id="add" class="primary"></button>
+        </div>
+      </section>
+      <div class="tools">
+        <h2 id="count"></h2>
+        <label class="search"
+          ><img src="icons/Search.svg" width="18" alt="" /><input
+            type="search"
+            aria-label="Search records"
+        /></label>
+        <label class="select"
+          ><img
+            src="icons/SlidersHorizontal.svg"
+            width="17"
+            alt=""
+          /><span></span
+          ><img src="icons/ChevronDown.svg" width="15" alt="" /><select
+            id="filter"
+            aria-label="Filter by status"
+          >
+            <option>All statuses</option>
+            <option>Published</option>
+            <option>Draft</option>
+          </select></label
+        >
+        <label class="select"
+          ><img src="icons/ArrowDownUp.svg" width="17" alt="" /><span></span
+          ><img src="icons/ChevronDown.svg" width="15" alt="" /><select
+            id="sort"
+            aria-label="Sort records"
+          ></select
+        ></label>
+      </div>
+      <section class="panel">
+        <div class="row heading"></div>
+        <div id="records"></div>
+        <footer>
+          <span aria-live="polite"></span>
+          <div></div>
+        </footer>
+      </section>
+    </main>
+    <dialog aria-labelledby="title">
+      <form>
+        <div class="bar">
+          <h2 id="title"></h2>
+          <button type="button" aria-label="Close" data-close>
+            <img src="icons/X.svg" alt="" />
+          </button>
+        </div>
+        <div id="content"></div>
+        <p role="alert"></p>
+        <div class="buttons">
+          <button type="button" data-close>Cancel</button
+          ><button class="primary"></button>
+        </div>
+      </form>
+    </dialog>
   </body>
 </html>

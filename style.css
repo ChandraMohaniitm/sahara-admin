@@ -1,4 +1,39 @@
-@import "tailwindcss";
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+p {
+  margin-block-start: 0;
+}
+body,
+h2,
+p {
+  margin: 0;
+}
+h2 {
+  margin-right: auto;
+}
+button,
+input,
+select,
+textarea,
+dialog {
+  border: 0;
+  padding: 0;
+  background-color: transparent;
+  font: inherit;
+  color: inherit;
+}
+a {
+  text-decoration: none;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+
 :root {
   --red: #b5531c;
   --deep: #7c3a14;
@@ -111,7 +146,7 @@ a {
   position: absolute;
   inset: 0 0 0 auto;
   width: 76%;
-  background: url(/hero-band.png) center bottom/cover;
+  background: url(public/hero-band.png) center bottom/cover;
   mask-image: linear-gradient(to right, transparent, #000 36%);
 }
 .hand {
@@ -253,7 +288,7 @@ form select {
 .record .portrait {
   object-fit: contain;
 }
-.row svg {
+.row .icon {
   flex-shrink: 0;
   color: #a07854;
 }
@@ -283,10 +318,10 @@ form select {
   padding: 7px;
   border-radius: 8px;
 }
-.actions svg {
+.actions .icon {
   color: var(--soft);
 }
-.actions button:last-child svg {
+.actions button:last-child .icon {
   color: var(--red);
 }
 .actions button:hover,
@@ -370,7 +405,7 @@ form input::file-selector-button {
   .wrap {
     width: 92%;
   }
-  header img {
+  .identity img {
     width: 40px;
   }
   .brand {
@@ -446,5 +481,90 @@ form input::file-selector-button {
   }
   footer div {
     flex-wrap: wrap;
+  }
+}
+
+@font-face {
+  font-family: "Manrope Variable";
+  src: url(fonts/manrope-latin-wght-normal.woff2);
+  font-weight: 200 800;
+}
+@font-face {
+  font-family: "Fraunces Variable";
+  src: url(fonts/fraunces-latin-wght-normal.woff2);
+  font-weight: 100 900;
+}
+@font-face {
+  font-family: "Fraunces Variable";
+  src: url(fonts/fraunces-latin-wght-italic.woff2);
+  font-weight: 100 900;
+  font-style: italic;
+}
+@font-face {
+  font-family: "Caveat Variable";
+  src: url(fonts/caveat-latin-wght-normal.woff2);
+  font-weight: 400 700;
+}
+.bar,
+.identity,
+.links,
+nav,
+.tools,
+footer,
+footer div,
+.buttons {
+  display: flex;
+  align-items: center;
+}
+.bar,
+footer {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.identity,
+footer div {
+  gap: 8px;
+}
+.links,
+.buttons {
+  gap: 20px;
+}
+.tools {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.copy {
+  position: relative;
+}
+form,
+#content {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.buttons {
+  justify-content: flex-end;
+}
+#content img {
+  max-height: 260px;
+  border-radius: 12px;
+  margin: auto;
+}
+#content p {
+  white-space: pre-wrap;
+}
+[role="alert"]:empty {
+  display: none;
+}
+.empty {
+  padding: 40px;
+  text-align: center;
+}
+.icon {
+  flex: none;
+}
+@media (max-width: 730px) {
+  header a img {
+    width: 17px;
   }
 }
