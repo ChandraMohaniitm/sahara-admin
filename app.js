@@ -48,7 +48,7 @@ const sections = [
 const search = $("input[type=search]"),
   filter = $("#filter"),
   sort = $("#sort"),
-  dialog = $("dialog"),
+  dialog = $("#editor"),
   form = $("form"),
   content = $("#content");
 let data = samples,
@@ -89,10 +89,32 @@ function photo(src) {
   img.src = src.startsWith("/") ? "public" + src : src;
   return img;
 }
+const drawer = $("#drawer");
+const menu = $("#menu");
+const sidebar = $(".sidebar");
+const compact = matchMedia("(max-width: 1140px)");
+function positionSidebar() {
+  drawer.close();
+  (compact.matches ? drawer : $("aside")).append(sidebar);
+}
+compact.addEventListener("change", positionSidebar);
+positionSidebar();
+menu.onclick = () => {
+  drawer.showModal();
+  menu.setAttribute("aria-expanded", "true");
+};
+drawer.onclose = () => menu.setAttribute("aria-expanded", "false");
+$("#dismiss").onclick = () => drawer.close();
+drawer.onclick = (event) => {
+  if (event.clientX > drawer.getBoundingClientRect().right) drawer.close();
+};
 const tabs = document.querySelectorAll("nav button");
 tabs.forEach((b, i) => {
   b.prepend(icon(["CalendarDays", "Handshake", "Users"][i], 18));
-  b.onclick = () => selectTab(i);
+  b.onclick = () => {
+    drawer.close();
+    selectTab(i);
+  };
 });
 function selectTab(i) {
   tab = i;

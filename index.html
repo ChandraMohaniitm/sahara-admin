@@ -12,6 +12,9 @@
     <header>
       <div class="wrap bar">
         <div class="identity">
+          <button id="menu" aria-label="Open navigation" aria-controls="drawer" aria-expanded="false">
+            <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+          </button>
           <img width="54" src="public/logo.png" alt="" />
           <div class="brand">
             SAHARA<small
@@ -19,10 +22,6 @@
             >
           </div>
         </div>
-        <nav aria-label="Management">
-          <button>Events</button><button>Collaborations</button
-          ><button>Team</button>
-        </nav>
         <div class="links">
           <a href="https://sahara.iitmbs.org/" target="_blank" rel="noreferrer"
             >View website
@@ -31,7 +30,20 @@
         </div>
       </div>
     </header>
-    <main class="wrap">
+    <div class="wrap workspace">
+      <aside>
+        <div class="sidebar">
+          <div class="bar">Management
+            <button id="dismiss" aria-label="Close navigation"><img src="icons/X.svg" alt="" width="20"></button>
+          </div>
+          <nav aria-label="Management">
+            <button>Events</button>
+            <button>Collaborations</button>
+            <button>Team</button>
+          </nav>
+        </div>
+      </aside>
+    <main>
       <section class="banner">
         <div class="art"></div>
         <div class="copy">
@@ -79,7 +91,9 @@
         </footer>
       </section>
     </main>
-    <dialog aria-labelledby="title">
+    </div>
+    <dialog id="drawer" aria-label="Navigation"></dialog>
+    <dialog id="editor" aria-labelledby="title">
       <form>
         <div class="bar">
           <h2 id="title"></h2>

@@ -59,7 +59,7 @@ body:before {
   background: radial-gradient(#78502809 1px, transparent 1.2px) 0 0/5px 5px;
 }
 .wrap {
-  width: min(1180px, 94%);
+  width: min(1420px, 94%);
   margin: auto;
 }
 header {
@@ -104,8 +104,65 @@ button:disabled {
   opacity: 0.4;
   cursor: default;
 }
+.workspace {
+  display: grid;
+  grid-template-columns: 212px minmax(0, 1fr);
+  gap: 32px;
+}
+aside {
+  border-right: 1px solid var(--line);
+  padding: 30px 20px 0 0;
+  min-height: calc(100vh - 89px);
+}
+.sidebar {
+  position: sticky;
+  top: 30px;
+}
+.sidebar .bar {
+  color: var(--soft);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .13em;
+  margin: 8px 0 18px 16px;
+}
 nav {
-  gap: 10px;
+  flex-direction: column;
+  gap: 6px;
+}
+nav button {
+  width: 100%;
+  gap: 12px;
+}
+nav button:hover { background: #f3e7cf; }
+#menu, #dismiss { display: none; }
+#drawer {
+  margin: 0;
+  width: min(290px, 85vw);
+  height: 100dvh;
+  max-height: none;
+  border-radius: 0 20px 20px 0;
+  padding: 16px;
+}
+body:has(#drawer[open]) { overflow: hidden; }
+@media (max-width: 1140px) {
+  .workspace { display: block; }
+  aside { display: none; }
+  #menu, #dismiss {
+    display: inline-flex;
+    padding: 9px;
+    color: var(--deep);
+    border-radius: 50%;
+    background: #f3e7cf;
+  }
+}
+@media (max-width: 390px) {
+  header .identity { gap: 4px; }
+  header .brand small { display: none; }
+  header .wrap.bar { gap: 4px; }
+}
+@media (max-width: 350px) {
+  header .identity > img { display: none; }
 }
 nav button,
 a,
@@ -133,6 +190,7 @@ a {
   flex-shrink: 0;
 }
 .banner {
+  container-type: inline-size;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -145,7 +203,7 @@ a {
 .art {
   position: absolute;
   inset: 0 0 0 auto;
-  width: 76%;
+  width: 69%;
   background: url(public/hero-band.png) center bottom/cover;
   mask-image: linear-gradient(to right, transparent, #000 36%);
 }
@@ -169,12 +227,16 @@ h2 {
   letter-spacing: -0.035em;
 }
 h1 {
-  font-size: clamp(40px, 4.3vw, 62px);
+  font-size: clamp(32px, 5cqw, 58px);
   line-height: 1.1;
   margin: 4px 0 23px;
 }
 em {
   color: var(--red);
+}
+@media (min-width: 731px) {
+  h1 { max-width: 46%; }
+  .art { background-position: 34% bottom; }
 }
 .primary,
 footer button[aria-current] {
@@ -370,11 +432,6 @@ form input::file-selector-button {
   margin-right: 12px;
 }
 @media (max-width: 950px) {
-  nav {
-    order: 3;
-    width: 100%;
-    justify-content: center;
-  }
   header .wrap {
     padding: 12px 0;
     gap: 12px;
@@ -414,18 +471,13 @@ form input::file-selector-button {
   small {
     font-size: 9px;
   }
-  header a,
-  nav button {
+  header a {
     font-size: 12px;
     padding: 9px;
     gap: 4px;
   }
   header .avatar {
     display: none;
-  }
-  nav {
-    gap: 0;
-    justify-content: space-around;
   }
   .banner {
     margin: 18px 0;
