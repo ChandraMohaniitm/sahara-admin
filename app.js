@@ -93,9 +93,32 @@ const drawer = $("#drawer");
 const menu = $("#menu");
 const sidebar = $(".sidebar");
 const compact = matchMedia("(max-width: 1140px)");
+const collapse = $("#collapse");
+const workspace = $(".workspace");
+function setCollapsed(closed) {
+  workspace.classList.toggle("collapsed", closed);
+  sidebar.inert = closed;
+  collapse.setAttribute("aria-expanded", String(!closed));
+  collapse.setAttribute("aria-label", closed ? "Expand sidebar" : "Collapse sidebar");
+}
+collapse.onclick = () => setCollapsed(!workspace.classList.contains("collapsed"));
+$("#slide-close").onclick = () => drawer.close();
+
+// A short delay lets the pointer cross the control without closing the menu.
+for (const arrow of document.querySelectorAll(".slide-arrow")) {
+  let timer;
+  const cancel = () => clearTimeout(timer);
+  arrow.onpointerenter = (event) => {
+    if (event.pointerType !== "mouse" || workspace.classList.contains("collapsed")) return;
+    timer = setTimeout(() => arrow.click(), 250);
+  };
+  arrow.onpointerleave = arrow.onpointerdown = cancel;
+  arrow.addEventListener("click", cancel);
+}
 function positionSidebar() {
   drawer.close();
-  (compact.matches ? drawer : $("aside")).append(sidebar);
+  setCollapsed(false);
+  (compact.matches ? drawer : $("aside")).prepend(sidebar);
 }
 compact.addEventListener("change", positionSidebar);
 positionSidebar();

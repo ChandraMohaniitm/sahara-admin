@@ -32,7 +32,11 @@
     </header>
     <div class="wrap workspace">
       <aside>
-        <div class="sidebar">
+        <div class="sidebar" id="navigation">
+          <div class="sidebar-brand">
+            <img src="public/logo.png" alt="" width="64" height="64">
+            <span class="brand">SAHARA</span>
+          </div>
           <div class="bar">Management
             <button id="dismiss" aria-label="Close navigation"><img src="icons/X.svg" alt="" width="20"></button>
           </div>
@@ -42,6 +46,9 @@
             <button>Team</button>
           </nav>
         </div>
+        <button class="slide-arrow" id="collapse" aria-controls="navigation" aria-expanded="true" aria-label="Collapse sidebar">
+          <img src="icons/ChevronLeft.svg" alt="" width="20">
+        </button>
       </aside>
     <main>
       <section class="banner">
@@ -92,7 +99,11 @@
       </section>
     </main>
     </div>
-    <dialog id="drawer" aria-label="Navigation"></dialog>
+    <dialog id="drawer" aria-label="Navigation">
+      <button class="slide-arrow" id="slide-close" aria-label="Collapse sidebar">
+        <img src="icons/ChevronLeft.svg" alt="" width="20">
+      </button>
+    </dialog>
     <dialog id="editor" aria-labelledby="title">
       <form>
         <div class="bar">
